@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Paper Sea — an origami maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="seal" aria-hidden="true">紙</div>
+      <div>
+        <h1>THE PAPER SEA</h1>
+        <p>an origami maze &middot; fold, drift, unfold</p>
+      </div>
+    </div>
+    <div class="head-stats">
+      <div class="hstat"><span>CHART</span><strong id="h-chart">1 / 5</strong></div>
+      <div class="hstat"><span>TIME</span><strong id="h-time">0:00.0</strong></div>
+      <div class="hstat"><span>STEPS</span><strong id="h-steps">0</strong></div>
+      <div class="hstat gold"><span>CRANES</span><strong id="h-cranes">0 / 3</strong></div>
+      <div class="hstat"><span>SCORE</span><strong id="h-score">0</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage-wrap">
+      <canvas id="stage" width="920" height="640"></canvas>
+      <div id="banner" class="hidden">
+        <div id="banner-card">
+          <div id="banner-kicker">CHART ONE</div>
+          <h2 id="banner-title">The Paper Sea</h2>
+          <p id="banner-text"></p>
+          <div id="banner-actions"></div>
+          <p id="banner-hint"></p>
+        </div>
+      </div>
+      <div id="toast" class="hidden"></div>
+    </section>
+
+    <aside>
+      <div class="panel" id="map-panel">
+        <div class="panel-head"><span>CHART OF THE CROSSING</span><span id="map-pct">0%</span></div>
+        <canvas id="minimap" width="300" height="220"></canvas>
+        <p class="panel-note">The chart inks itself in as you sail. Gold marks a crane, vermilion the gate.</p>
+      </div>
+
+      <div class="panel" id="goal-panel">
+        <div class="panel-head"><span>THE CROSSING</span></div>
+        <ul id="goals">
+          <li id="goal-cranes"><i></i>Fold three paper cranes</li>
+          <li id="goal-gate"><i></i>Open the vermilion gate</li>
+          <li id="goal-sail"><i></i>Sail through before the ink koi catch you</li>
+        </ul>
+        <div id="gate-meter"><div id="gate-fill"></div></div>
+        <p class="panel-note" id="chart-name">Chart 1 — Shallow Fold</p>
+      </div>
+
+      <div class="panel" id="legend-panel">
+        <div class="panel-head"><span>READING THE WATER</span></div>
+        <ul class="legend">
+          <li><span class="sw crane"></span>Paper crane — three open the gate</li>
+          <li><span class="sw current"></span>Current — carries you one cell on</li>
+          <li><span class="sw whirl"></span>Whirlpool — its twin spits you out</li>
+          <li><span class="sw koi"></span>Ink koi — a touch sends you home</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="keys-panel">
+        <div class="panel-head"><span>SAILING</span></div>
+        <p class="keys">
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> sail<br>
+          <kbd>Click</kbd> a channel to chart a course there<br>
+          <kbd>Space</kbd> gust of wind (dash) &middot; <kbd>R</kbd> restart chart<br>
+          <kbd>P</kbd> pause &middot; <kbd>M</kbd> sound on/off
+        </p>
+        <div class="btn-row">
+          <button id="btn-new" type="button">New crossing</button>
+          <button id="btn-sound" type="button">Sound: on</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Every chart is folded from its seed — share a seed, share the same sea.</span>
+    <span id="seed-label"></span>
+  </footer>
+</div>
+
+<script src="src/rng.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
